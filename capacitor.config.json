@@ -1,0 +1,12 @@
+{
+  "appId": "com.pharos.assistant",
+  "appName": "Pharos",
+  "webDir": "www",
+  "server": {
+    "url": "https://mustafaramdan362985-prog.github.io/my-agent/",
+    "androidScheme": "https"
+  },
+  "android": {
+    "allowMixedContent": false
+  }
+}
