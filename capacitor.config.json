@@ -3,7 +3,7 @@
   "appName": "Pharos",
   "webDir": "www",
   "server": {
-    "url": "https://mustafaramdan362985-prog.github.io/my-agent/",
+    "url": "https://mustafaramdan362985-prog.github.io/pharos/",
     "androidScheme": "https"
   },
   "android": {
