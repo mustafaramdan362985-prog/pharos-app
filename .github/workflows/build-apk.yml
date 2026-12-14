@@ -38,17 +38,17 @@ jobs:
           ./gradlew assembleDebug --no-daemon
 
       - name: Rename APK
-        run: cp android/app/build/outputs/apk/debug/app-debug.apk Pharos.apk
+        run: cp android/app/build/outputs/apk/debug/app-debug.apk khadimy.apk
 
       - uses: actions/upload-artifact@v4
         with:
-          name: Pharos-apk
-          path: Pharos.apk
+          name: khadimy-apk
+          path: khadimy.apk
 
       - name: Release
         uses: softprops/action-gh-release@v2
         with:
           tag_name: v1.0.${{ github.run_number }}
-          name: Pharos v1.0.${{ github.run_number }}
-          body: نسخة APK من Pharos
-          files: Pharos.apk
+          name: خادمي v1.0.${{ github.run_number }}
+          body: نسخة APK من خادمي — الموقع: https://mustafaramdan362985-prog.github.io/khadimi/
+          files: khadimy.apk
