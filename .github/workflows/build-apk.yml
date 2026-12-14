@@ -50,5 +50,5 @@ jobs:
         with:
           tag_name: v1.0.${{ github.run_number }}
           name: خادمي v1.0.${{ github.run_number }}
-          body: نسخة APK من خادمي — الموقع: https://mustafaramdan362985-prog.github.io/khadimi/
+          body: "نسخة APK من خادمي — الموقع https://mustafaramdan362985-prog.github.io/khadimi/"
           files: khadimy.apk
