@@ -28,6 +28,29 @@ jobs:
       - name: Add Android platform
         run: npx cap add android
 
+      - name: Add Android permissions (mic + camera)
+        run: |
+          M=android/app/src/main/AndroidManifest.xml
+          python3 - "$M" <<'PY'
+          import sys
+          p = sys.argv[1]
+          s = open(p, encoding='utf-8').read()
+          perms = [
+            '<uses-permission android:name="android.permission.RECORD_AUDIO" />',
+            '<uses-permission android:name="android.permission.CAMERA" />',
+            '<uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" />',
+            '<uses-permission android:name="android.permission.READ_MEDIA_IMAGES" />',
+            '<uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" android:maxSdkVersion="32" />',
+            '<uses-feature android:name="android.hardware.camera" android:required="false" />',
+            '<uses-feature android:name="android.hardware.microphone" android:required="false" />',
+          ]
+          block = '\n'.join('    ' + x for x in perms if x.split('android:name="')[1].split('"')[0] not in s)
+          if block:
+              s = s.replace('</manifest>', block + '\n</manifest>')
+              open(p, 'w', encoding='utf-8').write(s)
+          print(open(p, encoding='utf-8').read())
+          PY
+
       - name: Sync
         run: npx cap sync android
 
